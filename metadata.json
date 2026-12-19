@@ -1,0 +1,6 @@
+{
+  "name": "AeroTwin",
+  "description": "Cloud–Edge Synchronized Digital Twin Platform for Aero Piston Engine Telemetry and Predictive Maintenance (SHORE Hackathon 2026 CH-47).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --at-canvas: #060a13;
+  --at-surface: #0c1322;
+  --at-surface-elevated: #111b30;
+  --at-border: #1b2740;
+  --at-border-strong: #273759;
+  --at-cyan: #06b6d4;
+  --at-blue: #3b82f6;
+  --at-normal: #10b981;
+  --at-warning: #f59e0b;
+  --at-critical: #ef4444;
+}
+
+body {
+  background-color: var(--at-canvas);
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for telemetry panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060a13;
+}
+::-webkit-scrollbar-thumb {
+  background: #1b2740;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #273759;
+}
+
+@keyframes propSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes engineVib {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  25% {
+    transform: translate(var(--vib-amp, 0px), calc(var(--vib-amp, 0px) * -0.6));
+  }
+  50% {
+    transform: translate(calc(var(--vib-amp, 0px) * -0.8), var(--vib-amp, 0px));
+  }
+  75% {
+    transform: translate(var(--vib-amp, 0px), calc(var(--vib-amp, 0px) * 0.5));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-animate {
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-surface {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+}
